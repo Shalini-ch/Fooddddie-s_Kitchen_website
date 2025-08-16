@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <section class="reservation-section">
+    <div class="reservation-box">
+      <h2>Book a Table</h2>
+      <form id="reservationForm">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phoneNumber">Phone Number</label>
+          <input type="tel" id="phoneNumber" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="date">Date</label>
+          <input type="date" id="date" required>
+        </div>
+
+        <div class="form-group">
+          <label for="time">Time</label>
+          <input type="time" id="time" required>
+        </div>
+
+        <div class="form-group">
+          <label for="guests">Number of Guests</label>
+          <input type="number" id="guests" min="1" required>
+        </div>
+
+        <button type="submit">Reserve Now</button>
+      </form>
+      <p id="confirmationMessage" style="display:none; font-weight:bold; color:green;"></p>
+    </div>
+  </section>
+
+<script>
+document.getElementById("reservationForm").addEventListener("submit", function(event){
+    event.preventDefault(); // prevent page reload
+    
+    // Get values
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phoneNumber").value;
+    let date = document.getElementById("date").value;
+    let time = document.getElementById("time").value;
+
+    // Show confirmation
+    let message = document.getElementById("confirmationMessage");
+    message.style.display = "block";
+    message.innerText = ` Thank you ${name}! Your table is booked for ${date} at ${time}. We will contact you at ${phone}.`;
+
+    // Reset form
+    document.getElementById("reservationForm").reset();
+});
+</script>
+
+</body>
+</html>
